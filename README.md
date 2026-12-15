@@ -4,7 +4,7 @@ RDR is a small remote runtime for system diagnosis when SSH is unavailable or sh
 
 The AI agent, source code, and diagnostic reasoning stay in the development environment. The remote side only exposes local-like runtime primitives: shell execution, stateful PTY sessions, file transfer, and runtime identity. Existing Linux tools such as `perf`, `gdb`, `pidstat`, `rg`, `/proc`, cgroup files, and service logs remain the diagnostic interface.
 
-Current release: **RDR 1.0.0**, Python **3.10+**, Linux and macOS.
+Current source: **RDR 1.1.0rc3** (release candidate), Python **3.10+**, Linux and macOS.
 
 The 1.0 release freezes the Agent-native execution surface delivered in 0.8.0 (PR #193). It retains protocol version 1 and the existing CLI, SDK, MCP, and Relay contracts. Search performance tuning remains a follow-up; no new execution implementation is introduced in 1.0.
 

@@ -1,6 +1,6 @@
 # RDR 部署与使用手册
 
-本文描述 RDR（Remote Diagnostic Runtime）`1.0.0`（Linux / macOS）的部署、访问与运行边界。
+本文描述 RDR（Remote Diagnostic Runtime）`1.1.0rc3`（候选版，Linux / macOS）的部署、访问与运行边界。
 
 RDR 的定位是远端运行环境：Claude Code、Codex 或工程师留在开发环境做 reasoning、代码阅读和决策，RDR Server 只把真实 Runtime Host 以接近本地 Terminal 的方式暴露出来。RDR 不运行 AI，也不提供 `perf` / `gdb` / OOM 等专用诊断 API。
 
@@ -42,7 +42,7 @@ Server 与 Client 都需要 Python 3.10+。推荐安装同一个 wheel：
 
 ```bash
 python3 -m venv /opt/rdr/venv
-/opt/rdr/venv/bin/python -m pip install /path/to/rdr_runtime-1.0.0-py3-none-any.whl
+/opt/rdr/venv/bin/python -m pip install /path/to/rdr_runtime-1.1.0rc3-py3-none-any.whl
 ```
 
 RDR 核心 runtime 无第三方依赖，但目标环境需要自行提供实际使用的系统工具，例如：

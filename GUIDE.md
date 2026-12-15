@@ -1,6 +1,6 @@
 # RDR 快速上手 Guide
 
-当前版本：RDR `1.0.0`（Linux / macOS）。最短可执行路径：构建 package → 安装并启动 server → 配 token → 安装 client → 验证。
+当前源码版本：RDR `1.1.0rc3`（候选版）（Linux / macOS）。最短可执行路径：构建 package → 安装并启动 server → 配 token → 安装 client → 验证。
 本文是可直接执行的上手路径；更完整的部署背景、长期运维和诊断场景见 [`DEPLOYMENT.md`](DEPLOYMENT.md)。
 
 ## 0. 前置
@@ -19,15 +19,15 @@ bash build.sh          # 产出 dist/*.whl + *.tar.gz，并执行测试、wheel 
 ls dist/*.whl
 ```
 
-把同一个 `rdr_runtime-1.0.0-py3-none-any.whl` 分发到 server host 与开发机。
+把同一个 `rdr_runtime-1.1.0rc3-py3-none-any.whl` 分发到 server host 与开发机。
 
 按需从该 wheel 安装扩展：
 
 ```bash
 # MCP adapter / gateway
-pip install '/path/to/rdr_runtime-1.0.0-py3-none-any.whl[mcp]'
+pip install '/path/to/rdr_runtime-1.1.0rc3-py3-none-any.whl[mcp]'
 # 目标设备上的 OS process API
-pip install '/path/to/rdr_runtime-1.0.0-py3-none-any.whl[system]'
+pip install '/path/to/rdr_runtime-1.1.0rc3-py3-none-any.whl[system]'
 python -c 'import rdr; print(rdr.__version__)'
 ```
 
