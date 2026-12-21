@@ -234,6 +234,19 @@ class StdioMCPTest(unittest.IsolatedAsyncioTestCase):
             )
             self.assertIn("[invalid]", invalid)
 
+    async def test_start_process_reconciles_short_lived_state(self) -> None:
+        async with self.session() as mcp:
+            started = await self.call(
+                mcp,
+                "start_process",
+                device="lab",
+                command="printf 'done\\n'",
+                wait_seconds=2,
+            )
+            self.assertEqual(started["process"]["state"], "exited")
+            self.assertEqual(started["process"]["exit_code"], 0)
+            self.assertIsNone(started["process"]["signal"])
+
     async def test_tool_metadata_for_direct_adapter(self) -> None:
         async with self.session() as mcp:
             listed = (await mcp.list_tools()).tools

@@ -1253,6 +1253,20 @@ def build_server(
                     # A failed close must not change the already-confirmed start result.
                     with contextlib.suppress(Exception):
                         tools.devices.drop(device, client)
+
+            # The start reply is a pre-read snapshot. Reconcile it with
+            # the runtime record after reading output so a short-lived command
+            # cannot be reported as running after its output has reached EOF.
+            try:
+                final_record = await client.get_process(
+                    execution_id, epoch=record["epoch"]
+                )
+            except (RDRClientError, OSError, asyncio.TimeoutError):
+                # The original start record is still a valid committed receipt;
+                # keep it if the post-read probe is unavailable.
+                pass
+            else:
+                result["process"] = tools.remember(device, final_record)
             first_ack_ms = None
             for stream, data in (("stdout", stdout_data), ("stderr", stderr_data)):
                 if data:
