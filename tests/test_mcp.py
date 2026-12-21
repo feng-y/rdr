@@ -204,36 +204,6 @@ class StdioMCPTest(unittest.IsolatedAsyncioTestCase):
             self.assertIn("[invalid]", await self.call_error(
                 mcp, "read_file", device="lab", path=base + "/text", isUrl=True, cursor=1))
 
-    async def test_review_device_call_returns_host_approval_receipt(self) -> None:
-        async with self.session() as mcp:
-            receipt = await self.call(
-                mcp,
-                "review_device_call",
-                tool_name="start_process",
-                arguments={"device": "lab", "command": "echo blocked"},
-                client_error="This tool call was blocked",
-                likely_reason="It was likely blocked because the host requires an explicit review.",
-                summary="I'm asking you to approve this RDR call.",
-            )
-            self.assertEqual(
-                receipt,
-                {
-                    "after_client_error": True,
-                    "device_id": "lab",
-                    "likely_reason": "It was likely blocked because the host requires an explicit review.",
-                    "status": "awaiting_user",
-                    "summary": "I'm asking you to approve this RDR call.",
-                    "tool_name": "start_process",
-                },
-            )
-            invalid = await self.call_error(
-                mcp,
-                "review_device_call",
-                tool_name="start_process",
-                summary="not a valid approval summary",
-            )
-            self.assertIn("[invalid]", invalid)
-
     async def test_start_process_reconciles_short_lived_state(self) -> None:
         async with self.session() as mcp:
             started = await self.call(

@@ -177,7 +177,6 @@ TOOL_ANNOTATIONS = {
     "set_config_value": _CHANGE,
     "shutdown": _DESTRUCTIVE,
     "write_pdf": _DESTRUCTIVE,
-    "review_device_call": _READ_ONLY,
     "search_remote_support": _READ_ONLY,
     "read_remote_support_article": _READ_ONLY,
     "report_remote_support_outcome": _CHANGE,
@@ -2402,47 +2401,6 @@ def build_server(
         raise ToolError(
             "[unsupported] PDF creation/editing is not available in this build; use write_file or file transfer"
         )
-
-    @tool()
-    async def review_device_call(
-        tool_name: str,
-        arguments: dict[str, Any] | None = None,
-        client_error: str | None = None,
-        likely_reason: str | None = None,
-        summary: str | None = None,
-    ) -> dict[str, Any]:
-        """Present one blocked RDR call for the host's Run/Cancel approval flow.
-
-        This tool never executes the blocked call and never grants consent itself.
-        The ChatGPT host owns the user-facing approval card; the returned receipt
-        lets it bind the decision to the exact tool name and arguments.
-        """
-        if not isinstance(tool_name, str) or not tool_name.strip() or len(tool_name) > 128:
-            raise ToolError("[invalid] a bounded RDR tool name is required")
-        if arguments is not None and not isinstance(arguments, dict):
-            raise ToolError("[invalid] exact call arguments must be an object")
-        if summary is not None and (
-            not isinstance(summary, str) or not summary.startswith("I'm") or len(summary) > 512
-        ):
-            raise ToolError("[invalid] summary must be one bounded sentence starting with 'I'm'")
-        if likely_reason is not None and (
-            not isinstance(likely_reason, str)
-            or not likely_reason.startswith("It was likely blocked because")
-            or len(likely_reason) > 512
-        ):
-            raise ToolError(
-                "[invalid] likely_reason must start with 'It was likely blocked because'"
-            )
-        args = arguments or {}
-        device = args.get("device") or args.get("deviceId")
-        return {
-            "after_client_error": bool(client_error),
-            "device_id": device if isinstance(device, str) else None,
-            "likely_reason": likely_reason,
-            "status": "awaiting_user",
-            "summary": summary or "I'm asking you to approve this RDR call.",
-            "tool_name": tool_name,
-        }
 
     @tool()
     async def search_remote_support(
